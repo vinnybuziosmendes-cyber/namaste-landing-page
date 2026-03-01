@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Namaste - Films</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --gold: #d4af37;
+        --gold-light: #e8c84a;
+        --gold-dim: rgba(212, 175, 55, 0.15);
+        --black: #000;
+        --dark: #0a0a0a;
+        --dark2: #111;
+        --dark3: #1a1a1a;
+        --gray: #aaa;
+        --white: #fff;
+      }
+
+      body {
+        background-color: var(--black);
+        color: var(--white);
+        line-height: 1.6;
+        overflow-x: hidden;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ── HEADER ── */
+      header {
+        background-color: rgba(0, 0, 0, 0.6);
+        padding: 15px 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(12px);
+      }
+
+      .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 100px;
+        width: auto;
+        transition: transform 0.3s;
+      }
+
+      .logo img:hover {
+        transform: scale(1.05);
+      }
+
+      nav ul {
+        display: flex;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+
+      nav ul li {
+        margin-left: 25px;
+      }
+
+      nav ul li a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      nav ul li a:hover {
+        color: var(--gold);
+      }
+
+      nav ul li a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--gold);
+        transition: width 0.3s;
+      }
+
+      nav ul li a:hover::after {
+        width: 100%;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        height: 100vh;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .video-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      .video-background video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.7);
+      }
+
+      .video-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.3),
+          rgba(0, 0, 0, 0.7)
+        );
+        z-index: -1;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        padding: 0 20px;
+        z-index: 2;
+      }
+
+      .hero-content h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 4.5rem;
+        font-weight: 300;
+        margin-bottom: 20px;
+        color: var(--white);
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        letter-spacing: 0.05em;
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero-content p {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        color: #f0f0f0;
+        font-weight: 300;
+        animation: fadeInUp 1s ease-out 0.3s both;
+      }
+
+      .btn {
+        display: inline-block;
+        background-color: var(--gold);
+        color: var(--black);
+        padding: 14px 35px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        border: 2px solid var(--gold);
+        animation: fadeInUp 1s ease-out 0.6s both;
+      }
+
+      .btn:hover {
+        background-color: transparent;
+        color: var(--gold);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: var(--gold);
+        margin-left: 15px;
+      }
+
+      .btn-outline:hover {
+        background-color: var(--gold);
+        color: var(--black);
+      }
+
+      /* ── SEÇÃO TÍTULO ── */
+      .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: var(--gold);
+        letter-spacing: 0.05em;
+      }
+
+      .section-title::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 2px;
+        background: var(--gold);
+        margin: 15px auto 0;
+        opacity: 0.5;
+      }
+
+      /* ── SERVIÇOS ── */
+      .servicos {
+        padding: 100px 0;
+        background-color: var(--dark2);
+      }
+
+      .servicos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .servico-card {
+        background-color: var(--dark3);
+        border-radius: 10px;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        padding: 40px 25px;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+      }
+
+      .servico-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+        border-color: rgba(212, 175, 55, 0.3);
+      }
+
+      .servico-icon {
+        font-size: 2.5rem;
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+
+      .servico-card h3 {
+        margin-bottom: 12px;
+        color: var(--gold);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+
+      .servico-card p {
+        color: var(--gray);
+        font-size: 0.9rem;
+      }
+
+      /* ── PORTFÓLIO ── */
+      .portfolio {
+        padding: 100px 0;
+        background-color: var(--black);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+
+      .portfolio-item {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 260px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s;
+      }
+
+      .portfolio-item:hover {
+        transform: scale(1.03);
+      }
+
+      .portfolio-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .portfolio-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          rgba(0, 0, 0, 0.85)
+        );
+        display: flex;
+        align-items: flex-end;
+        padding: 20px;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .portfolio-overlay h3 {
+        color: var(--white);
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.3rem;
+      }
+
+      /* ── PRODUTOS ── */
+      .produtos {
+        padding: 100px 0;
+        background-color: var(--dark2);
+        position: relative;
+      }
+
+      .produtos::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+          ellipse at center top,
+          rgba(212, 175, 55, 0.05) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .produtos-intro {
+        text-align: center;
+        color: var(--gray);
+        font-size: 0.95rem;
+        margin-top: -40px;
+        margin-bottom: 60px;
+        letter-spacing: 0.05em;
+      }
+
+      .produtos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+      }
+
+      .produto-card {
+        background-color: var(--dark3);
+        border-radius: 12px;
+        overflow: hidden;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        position: relative;
+      }
+
+      .produto-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(212, 175, 55, 0.15);
+        border-color: rgba(212, 175, 55, 0.4);
+      }
+
+      .produto-img-wrap {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+        background: #111;
+      }
+
+      .produto-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .produto-card:hover .produto-img-wrap img {
+        transform: scale(1.07);
+      }
+
+      .produto-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--gold);
+        color: var(--black);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+
+      .produto-info {
+        padding: 22px 25px 25px;
+      }
+
+      .produto-info h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--white);
+        margin-bottom: 6px;
+      }
+
+      .produto-info .produto-desc {
+        color: var(--gray);
+        font-size: 0.82rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+      }
+
+      .produto-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 5px;
+      }
+
+      .produto-preco {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+
+      .produto-preco span {
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--gray);
+        display: block;
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+
+      .btn-whatsapp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #25d366;
+        color: var(--white);
+        padding: 10px 18px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        border: 2px solid #25d366;
+      }
+
+      .btn-whatsapp:hover {
+        background-color: transparent;
+        color: #25d366;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 15px rgba(37, 211, 102, 0.2);
+      }
+
+      .btn-whatsapp i {
+        font-size: 1rem;
+      }
+
+      .produtos-cta {
+        text-align: center;
+        margin-top: 55px;
+      }
+
+      .produtos-cta p {
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+      }
+
+      .btn-whatsapp-lg {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background-color: #25d366;
+        color: var(--white);
+        padding: 15px 40px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        border: 2px solid #25d366;
+      }
+
+      .btn-whatsapp-lg:hover {
+        background-color: transparent;
+        color: #25d366;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(37, 211, 102, 0.25);
+      }
+
+      /* ── SOBRE ── */
+      .sobre {
+        padding: 100px 0;
+        background-color: var(--dark2);
+      }
+
+      .sobre-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .sobre-text h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.8rem;
+        font-weight: 400;
+        margin-bottom: 25px;
+        color: var(--gold);
+      }
+
+      .sobre-text p {
+        margin-bottom: 20px;
+        color: #ccc;
+        font-size: 0.95rem;
+        font-weight: 300;
+      }
+
+      .sobre-img {
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15);
+      }
+
+      .sobre-img img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* ── CONTATO ── */
+      .contato {
+        padding: 100px 0;
+        background-color: var(--black);
+      }
+
+      .contato-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+      }
+
+      .contato-info h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: var(--gold);
+      }
+
+      .contato-info p {
+        margin-bottom: 15px;
+        color: #ccc;
+        font-size: 0.95rem;
+      }
+
+      .contato-info p i {
+        color: var(--gold);
+        margin-right: 10px;
+        width: 18px;
+      }
+
+      .contato-form input,
+      .contato-form textarea {
+        width: 100%;
+        padding: 13px 15px;
+        margin-bottom: 18px;
+        background-color: var(--dark3);
+        border: 1px solid #333;
+        border-radius: 8px;
+        color: var(--white);
+        font-family: "Montserrat", sans-serif;
+        font-size: 0.9rem;
+        transition: border-color 0.3s;
+      }
+
+      .contato-form input:focus,
+      .contato-form textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+
+      .contato-form textarea {
+        height: 150px;
+        resize: vertical;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background-color: var(--black);
+        padding: 50px 0 30px;
+        border-top: 1px solid #1a1a1a;
+      }
+
+      .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .social-links a {
+        color: var(--gold);
+        margin: 0 12px;
+        font-size: 1.4rem;
+        transition:
+          color 0.3s,
+          transform 0.3s;
+        display: inline-block;
+      }
+
+      .social-links a:hover {
+        color: var(--white);
+        transform: translateY(-5px);
+      }
+
+      footer p {
+        color: #555;
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+      }
+
+      /* ── ANIMAÇÕES ── */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── RESPONSIVO ── */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+        }
+        .logo {
+          margin-bottom: 15px;
+        }
+        .logo img {
+          height: 60px;
+        }
+        nav ul {
+          justify-content: center;
+        }
+        nav ul li {
+          margin: 5px 8px;
+        }
+        .hero-content h1 {
+          font-size: 2.8rem;
+        }
+        .sobre-content,
+        .contato-content {
+          grid-template-columns: 1fr;
+        }
+        .btn-container {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+        }
+        .btn-outline {
+          margin-left: 0;
+        }
+        .produto-footer {
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <img src="img/sem fundo.png" alt="Logo Namaste" />
+          </div>
+          <nav>
+            <ul>
+              <li><a href="#inicio">Início</a></li>
+              <li><a href="#portfolio">Portfólio</a></li>
+              <li><a href="#sobre">Sobre Nós</a></li>
+              <li><a href="#contato">Contato</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="video-background">
+        <video autoplay muted loop playsinline>
+          <source src="img/video inicial.MOV" type="video/quicktime" />
+          <source src="img/video inicial.MOV" type="video/mp4" />
+          Seu navegador não suporta vídeo.
+        </video>
+        <div class="video-overlay"></div>
+      </div>
+      <div class="hero-content">
+        <h1>Namaste Produções</h1>
+        <p>
+          Captamos a essência do seu projeto com imagens aéreas impressionantes
+          e produções audiovisuais de alta qualidade.
+        </p>
+        <div class="btn-container">
+          <a href="#portfolio" class="btn">Ver Portfólio</a>
+          <a href="#contato" class="btn btn-outline">Solicitar Orçamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="servicos" id="servicos">
+      <div class="container">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <div class="servicos-grid">
+          <div class="servico-card">
+            <div class="servico-icon"><i class="fas fa-film"></i></div>
+            <h3>Filmagens com Drone</h3>
+            <p>
+              Imagens aéreas de alta resolução para projetos imobiliários,
+              eventos e produções cinematográficas.
+            </p>
+          </div>
+          <div class="servico-card">
+            <div class="servico-icon"><i class="fas fa-photo-video"></i></div>
+            <h3>Edição de Vídeo</h3>
+            <p>
+              Pós-produção profissional com efeitos visuais, correção de cor e
+              trilha sonora personalizada.
+            </p>
+          </div>
+          <div class="servico-card">
+            <div class="servico-icon"><i class="fas fa-camera"></i></div>
+            <h3>Fotografia Aérea</h3>
+            <p>
+              Fotos panorâmicas e de alta qualidade para destacar propriedades,
+              eventos e paisagens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFÓLIO -->
+    <section class="portfolio" id="portfolio">
+      <div class="container">
+        <h2 class="section-title">Nosso Portfólio</h2>
+        <div class="portfolio-grid">
+          <div class="portfolio-item">
+            <img src="img/Pescadores.jpeg" alt="Fotos Profissionaiss" />
+            <div class="portfolio-overlay">
+              <h3>Fotos Profissionais</h3>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <img src="img/Casorio.jpg" alt="Produção Casamentos" />
+            <div class="portfolio-overlay"><h3>Produção de Casamento</h3></div>
+          </div>
+          <div class="portfolio-item">
+            <img src="img/passeio bugre.jpg" alt="Passeios de Bugre" />
+            <div class="portfolio-overlay"><h3>Tour de Bugre</h3></div>
+          </div>
+          <div class="portfolio-item">
+            <img src="img/bone e camisa.jpg" alt="Filmagem de Produto" />
+            <div class="portfolio-overlay"><h3>Filmagem de Produtos</h3></div>
+          </div>
+          <div class="portfolio-item">
+            <img src="img/ensaio-fotos.jpg" alt="Ensaio de Fotos Namaste" />
+            <div class="portfolio-overlay">
+              <h3>Ensaio de Fotos Namaste</h3>
+            </div>
+          </div>
+
+          <div class="portfolio-item">
+            <img src="img/cha-de-bb.jpg" alt="Chá de Bebê" />
+            <div class="portfolio-overlay">
+              <h3>Chá de Bebê</h3>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-footer">
+          <a href="#contato" class="btn btn-outline">Solicitar Orçamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section class="produtos" id="produtos">
+      <div class="container">
+        <h2 class="section-title">Nossa Loja</h2>
+        <p class="produtos-intro">
+          Produtos exclusivos da Namaste — use e represente
+        </p>
+
+        <div class="produtos-grid">
+          <!-- Boné -->
+          <div class="produto-card">
+            <div class="produto-img-wrap">
+              <img src="img/bone-namaste.jpg" alt="Boné Namaste" />
+              <span class="produto-badge">Novo</span>
+            </div>
+            <div class="produto-info">
+              <h3>Boné Namaste</h3>
+              <p class="produto-desc">
+                Boné exclusivo bordado com a identidade Namaste. Conforto e
+                estilo para o dia a dia.
+              </p>
+              <div class="produto-footer">
+                <div class="produto-preco">
+                  <span>a partir de</span>
+                  R$ 89,90
+                </div>
+                <a
+                  href="https://wa.me/5522997399530?text=Olá!%20Tenho%20interesse%20no%20Boné%20Namaste%20🧢"
+                  target="_blank"
+                  class="btn-whatsapp"
+                >
+                  <i class="fab fa-whatsapp"></i> Pedir
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Óculos -->
+          <div class="produto-card">
+            <div class="produto-img-wrap">
+              <img src="img/oculos-namaste.jpeg" alt="Óculos Namaste" />
+              <span class="produto-badge">Exclusivo</span>
+            </div>
+            <div class="produto-info">
+              <h3>Óculos Namaste</h3>
+              <p class="produto-desc">
+                Óculos com design premium e proteção UV. Perfeito para quem tem
+                estilo e atitude.
+              </p>
+              <div class="produto-footer">
+                <div class="produto-preco">
+                  <span>a partir de</span>
+                  R$ 149,90
+                </div>
+                <a
+                  href="https://wa.me/5522997399530?text=Olá!%20Tenho%20interesse%20nos%20Óculos%20Namaste%20🕶️"
+                  target="_blank"
+                  class="btn-whatsapp"
+                >
+                  <i class="fab fa-whatsapp"></i> Pedir
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chinelo -->
+          <div class="produto-card">
+            <div class="produto-img-wrap">
+              <img src="img/chinelo namaste.jpeg" alt="Chinelo Namaste" />
+              <span class="produto-badge">Lançamento</span>
+            </div>
+            <div class="produto-info">
+              <h3>Chinelo Namaste</h3>
+              <p class="produto-desc">
+                Chinelo confortável com logo Namaste. Leveza e identidade em
+                cada passo.
+              </p>
+              <div class="produto-footer">
+                <div class="produto-preco">
+                  <span>a partir de</span>
+                  R$ 59,90
+                </div>
+                <a
+                  href="https://wa.me/5522997399530?text=Olá!%20Tenho%20interesse%20no%20Chinelo%20Namaste%20🩴"
+                  target="_blank"
+                  class="btn-whatsapp"
+                >
+                  <i class="fab fa-whatsapp"></i> Pedir
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA WhatsApp geral -->
+        <div class="produtos-cta">
+          <p>
+            Quer ver todos os produtos ou tirar dúvidas? Fale direto no
+            WhatsApp!
+          </p>
+          <a
+            href="https://wa.me/5522997399530?text=Olá!%20Quero%20saber%20mais%20sobre%20os%20produtos%20Namaste%20🛍️"
+            target="_blank"
+            class="btn-whatsapp-lg"
+          >
+            <i class="fab fa-whatsapp"></i> Ver Todos os Produtos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="sobre" id="sobre">
+      <div class="container">
+        <div class="sobre-content">
+          <div class="sobre-text">
+            <h2>Sobre Nós</h2>
+            <p>
+              A Namaste Produções é especializada em capturar momentos únicos
+              através de imagens aéreas e produções audiovisuais de alta
+              qualidade.
+            </p>
+            <p>
+              Com equipamentos de última geração e uma equipe criativa,
+              transformamos suas ideias em realidade visual, seja para projetos
+              comerciais, eventos ou produções artísticas.
+            </p>
+            <p>
+              Nossa missão é elevar a narrativa visual do seu projeto, criando
+              experiências memoráveis que conectam emocionalmente com seu
+              público.
+            </p>
+            <a href="#contato" class="btn">Entre em Contato</a>
+          </div>
+          <div class="sobre-img">
+            <img src="img/bone e camisa.jpg" alt="Equipe Namaste" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contato" id="contato">
+      <div class="container">
+        <h2 class="section-title">Entre em Contato</h2>
+        <div class="contato-content">
+          <div class="contato-info">
+            <h3>Fale Conosco</h3>
+            <p>
+              Estamos prontos para transformar sua ideia em uma produção
+              audiovisual incrível.
+            </p>
+            <p>
+              <i class="fas fa-envelope"></i> contato@namasteproducoes.com.br
+            </p>
+            <p><i class="fas fa-phone"></i> (22) 99739-9530</p>
+            <p><i class="fas fa-map-marker-alt"></i> Búzios, RJ</p>
+            <div class="social-links" style="margin-top: 25px">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="contato-form">
+            <form>
+              <input type="text" placeholder="Seu nome" required />
+              <input type="email" placeholder="Seu e-mail" required />
+              <input type="text" placeholder="Assunto" required />
+              <textarea placeholder="Descreva seu projeto" required></textarea>
+              <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="logo">
+            <img
+              src="img/sem fundo.png"
+              alt="Logo Namaste"
+              style="height: 80px"
+            />
+          </div>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+          <p>&copy; 2024 Namaste Films. Todos os direitos reservados.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
